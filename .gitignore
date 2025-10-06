@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+
+# JMeter
+*.jtl
+*.log
+/results/
+/reports/
+/bin/
+/work/
+/output/
+/screenshots/
+
+# IDE / editor
+.idea/
+.vscode/

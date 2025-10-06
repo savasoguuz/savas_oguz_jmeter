@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="Test Plan">
+      <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+        <collectionProp name="Arguments.arguments"/>
+      </elementProp>
+    </TestPlan>
+    <hashTree>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Thread Group">
+        <intProp name="ThreadGroup.num_threads">1</intProp>
+        <intProp name="ThreadGroup.ramp_time">1</intProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller">
+          <stringProp name="LoopController.loops">5</stringProp>
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+        </elementProp>
+      </ThreadGroup>
+      <hashTree>
+        <ConfigTestElement guiclass="HttpDefaultsGui" testclass="ConfigTestElement" testname="HTTP Request Defaults">
+          <stringProp name="HTTPSampler.domain">https://www.n11.com/ </stringProp>
+          <stringProp name="HTTPSampler.protocol">https</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding">utf-8</stringProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+            <collectionProp name="Arguments.arguments"/>
+          </elementProp>
+          <stringProp name="HTTPSampler.implementation">HttpClient4</stringProp>
+        </ConfigTestElement>
+        <hashTree/>
+        <CookieManager guiclass="CookiePanel" testclass="CookieManager" testname="HTTP Cookie Manager">
+          <collectionProp name="CookieManager.cookies"/>
+          <boolProp name="CookieManager.clearEachIteration">false</boolProp>
+          <boolProp name="CookieManager.controlledByThreadGroup">false</boolProp>
+        </CookieManager>
+        <hashTree/>
+        <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager">
+          <collectionProp name="HeaderManager.headers">
+            <elementProp name="" elementType="Header">
+              <stringProp name="Header.name">Accept </stringProp>
+              <stringProp name="Header.value">text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7 </stringProp>
+            </elementProp>
+            <elementProp name="" elementType="Header">
+              <stringProp name="Header.name">Accept-Encoding </stringProp>
+              <stringProp name="Header.value">gzip, deflate, br, zstd </stringProp>
+            </elementProp>
+            <elementProp name="" elementType="Header">
+              <stringProp name="Header.name">Accept-language </stringProp>
+              <stringProp name="Header.value">tr-TR,tr;q=0.9,en-US;q=0.8,en;q=0.7 </stringProp>
+            </elementProp>
+            <elementProp name="" elementType="Header">
+              <stringProp name="Header.name">Cache-Control </stringProp>
+              <stringProp name="Header.value">max-age=0 </stringProp>
+            </elementProp>
+            <elementProp name="" elementType="Header">
+              <stringProp name="Header.name">Connection </stringProp>
+              <stringProp name="Header.value">keep-alive </stringProp>
+            </elementProp>
+            <elementProp name="" elementType="Header">
+              <stringProp name="Header.name">Cookie</stringProp>
+              <stringProp name="Header.value">_cfuvid=ZT0EwzciazDO7KQfghrqgviizwVJR8HWL0xEmYmnBVk-1759625141840-0.0.1.1-604800000; n11_cookie_ver_1=true; locationInfoPopup=true; SID=a613a589-ff56-4d28-aa1e-ebb001a7d773ace6b53d-1b42-487e-ae4f-5c07c9317e11; __hausc=5e8d2211-9566-4623-9616-ae871e834ff8; __hapc=64eba386-62c3-4bca-a999-93458ddc9635; _ATHENA_DID=64eba386-62c3-4bca-a999-93458ddc9635; _p2s_cc=autorevoke; _p2s_uvi=ad567d31.1907225515918535.1759625143571; _pin_unauth=dWlkPU5qTXhOVGM0WXpNdFl6TmlOaTAwT1dGbExUZ3dOek10WlRVME1tWmpOR1F3TURjeg; _ATHENA_SID=610efccb-b168-4f2e-b0b4-18a2f92c7b98; __cf_bm=JlunT9TKmQCqPJbJWtkgBtH598SztDXbkwh_kA30b04-1759628991-1.0.1.1-KgF4FQxcrAIEyK.AyDFESF7Fnj7jpQaTIYZfRy8dA3xAUyxSMGSQdLV5IWrW6_ZzjhaVg7nkivzyT4TDe1tLYoAf9t.GgWYbEBKv7EmfnT4; _ATHENA_SID_TIMEOUT=1759630791305; citrix_ns_id=AAQ7v87haDuU1pgwAAAAADta2UAs0IoTFqmDO8O21OEt6xjMPvOiunMa2W8i6UZyOw==68_haA==0FXyI4QI1uotGHzy85CduQ7qhGY=; __dn_s=H4sIAAAAAAAAEz3MW2rDMBSE4b3MsxTryDqWpd3oSgq2YyqlJpTuvRSqvH38A%2FONBo8ceJlTdHIhFaTROUhHlWWwxFznxGtQEMjw4NVFU5KVVKKWxmYlY1RKurhGTWy4WguBAH88t00gp%2Fubbag84XHv%2FWx%2Bmq7ruh1Et%2FTYJwh8%2Fm0QaB2eLLtFr86R0UagjDQr%2B58qfA1bKwJpP8d9OvrgPtAeQ7289YJHf53l44DAV4Knn19%2F447pEQEAAA%3D%3D; __dn_a=H4sIAAAAAAAAEwXBOxLDMAgFwLu82syALISk24A%2BnRvbqTK5e3a%2FmOjQ2iKvYSQrEmWbTBHM1KJGEs26zXDgQcd0LeeIRkXYKafp1GQruYnqPodWZxy40N%2F7s35%2FRnKZH2AAAAA%3D; __dn_v=H4sIAAAAAAAAEz2OUQqDMBBE7zLfKyQhacweJzEt0qCiq6WIdy%2Ba4tfODsO82dGB4doQbU6%2B0TmaxvpONTEq1YTYRqOddU%2FvQUhggCBbAiuCLAlsCGXs5DLKJmDtXXgYp61pfSDIBJZ5zYT1VmmQ2vQB71jAw1oKQd7V7f6Y73kPwnSmYl%2Bhsa%2BsNM1g9K9hnDMIw%2FWeG6d7QxuCt8Ycxw%2F%2BW%2Bxa5QAAAA%3D%3D; cto_bundle=X4Tme19IN2hHWGFLeHV3cU9WWWlORlNDbHUyZlJvWU5Kc1Bibm1TVVdsaUliV3dXWEF3eGc1alh0cE01bk1ESkxKc0ZESUpCVG9OdDRtRnBhZ1NPVG1lYjNCcG04Mnl2UFdEaGtQTXZRNFRmZzAwaThmY0RKOXU0bnh0QlV6YTlISUJOJTJGRVBjYUtRRkFxdSUyRjVVNldxbUNCcUJPeEZFNUdTTDVXalE5eUFkNFZLaGVONlhCa3RyeXVWOTJ6MzNUeGZyZVE1; ADRUM=s~1759629027373&amp;r~aHR0cHMlM0ElMkYlMkZ3d3cubjExLmNvbSUyRg== </stringProp>
+            </elementProp>
+            <elementProp name="" elementType="Header">
+              <stringProp name="Header.name">Host</stringProp>
+              <stringProp name="Header.value">www.n11.com </stringProp>
+            </elementProp>
+            <elementProp name="" elementType="Header">
+              <stringProp name="Header.name">Sec-Ch-Ua </stringProp>
+              <stringProp name="Header.value">&quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Google Chrome&quot;;v=&quot;140&quot; </stringProp>
+            </elementProp>
+            <elementProp name="" elementType="Header">
+              <stringProp name="Header.name">Sec-Ch-Ua-Mobile</stringProp>
+              <stringProp name="Header.value">?0 </stringProp>
+            </elementProp>
+            <elementProp name="" elementType="Header">
+              <stringProp name="Header.name">Sec-Ch-Ua-Platform</stringProp>
+              <stringProp name="Header.value">&quot;macOS&quot; </stringProp>
+            </elementProp>
+            <elementProp name="" elementType="Header">
+              <stringProp name="Header.name">Sec-Fetch-Dest </stringProp>
+              <stringProp name="Header.value">document </stringProp>
+            </elementProp>
+            <elementProp name="" elementType="Header">
+              <stringProp name="Header.name">Sec-Fetch-Mode</stringProp>
+              <stringProp name="Header.value">navigate </stringProp>
+            </elementProp>
+            <elementProp name="" elementType="Header">
+              <stringProp name="Header.name">Sec-Fetch-Site</stringProp>
+              <stringProp name="Header.value">none</stringProp>
+            </elementProp>
+            <elementProp name="" elementType="Header">
+              <stringProp name="Header.name">Sec-Fetch-User</stringProp>
+              <stringProp name="Header.value">?1 </stringProp>
+            </elementProp>
+            <elementProp name="" elementType="Header">
+              <stringProp name="Header.name">Upgrade-Insecure-Requests </stringProp>
+              <stringProp name="Header.value">1</stringProp>
+            </elementProp>
+            <elementProp name="" elementType="Header">
+              <stringProp name="Header.name">User-Agent </stringProp>
+              <stringProp name="Header.value">Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36 Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36 Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36 Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36 Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36 </stringProp>
+            </elementProp>
+          </collectionProp>
+        </HeaderManager>
+        <hashTree/>
+        <CSVDataSet guiclass="TestBeanGUI" testclass="CSVDataSet" testname="CSV Data Set Config">
+          <stringProp name="delimiter">,</stringProp>
+          <stringProp name="fileEncoding"></stringProp>
+          <stringProp name="filename">/Users/savasoguz/Desktop/keywords.csv</stringProp>
+          <boolProp name="ignoreFirstLine">false</boolProp>
+          <boolProp name="quotedData">false</boolProp>
+          <boolProp name="recycle">true</boolProp>
+          <stringProp name="shareMode">shareMode.all</stringProp>
+          <boolProp name="stopThread">false</boolProp>
+          <stringProp name="variableNames">keyword</stringProp>
+        </CSVDataSet>
+        <hashTree/>
+        <CSVDataSet guiclass="TestBeanGUI" testclass="CSVDataSet" testname="CSV Data Set Config">
+          <stringProp name="filename">/Users/savasoguz/Desktop/keywords.csv</stringProp>
+          <stringProp name="fileEncoding"></stringProp>
+          <stringProp name="variableNames">keyword</stringProp>
+          <boolProp name="ignoreFirstLine">false</boolProp>
+          <stringProp name="delimiter">,</stringProp>
+          <boolProp name="quotedData">false</boolProp>
+          <boolProp name="recycle">true</boolProp>
+          <boolProp name="stopThread">false</boolProp>
+          <stringProp name="shareMode">shareMode.all</stringProp>
+        </CSVDataSet>
+        <hashTree/>
+        <com.googlecode.jmeter.plugins.webdriver.config.ChromeDriverConfig guiclass="com.googlecode.jmeter.plugins.webdriver.config.gui.ChromeDriverConfigGui" testclass="com.googlecode.jmeter.plugins.webdriver.config.ChromeDriverConfig" testname="jp@gc - Chrome Driver Config">
+          <boolProp name="WebDriverConfig.acceptinsecurecerts">false</boolProp>
+          <boolProp name="WebDriverConfig.reset_per_iteration">false</boolProp>
+          <stringProp name="WebDriverConfig.driver_path">/opt/homebrew/bin/chromedriver</stringProp>
+          <boolProp name="WebDriverConfig.dev_mode">false</boolProp>
+          <boolProp name="WebDriverConfig.headless">false</boolProp>
+          <boolProp name="WebDriverConfig.maximize_browser">true</boolProp>
+          <stringProp name="ChromeDriverConfig.additional_args"></stringProp>
+          <stringProp name="ChromeDriverConfig.binary_path"></stringProp>
+          <stringProp name="WebDriverConfig.proxy_type">SYSTEM</stringProp>
+          <stringProp name="WebDriverConfig.proxy_pac_url"></stringProp>
+          <stringProp name="WebDriverConfig.http_host"></stringProp>
+          <intProp name="WebDriverConfig.http_port">8080</intProp>
+          <boolProp name="WebDriverConfig.use_http_for_all_protocols">true</boolProp>
+          <stringProp name="WebDriverConfig.https_host"></stringProp>
+          <intProp name="WebDriverConfig.https_port">8080</intProp>
+          <boolProp name="WebDriverConfig.use_ftp_proxy">true</boolProp>
+          <stringProp name="WebDriverConfig.ftp_host"></stringProp>
+          <intProp name="WebDriverConfig.ftp_port">8080</intProp>
+          <boolProp name="WebDriverConfig.use_socks_proxy">true</boolProp>
+          <stringProp name="WebDriverConfig.socks_host"></stringProp>
+          <intProp name="WebDriverConfig.socks_port">8080</intProp>
+          <stringProp name="WebDriverConfig.no_proxy">localhost</stringProp>
+          <stringProp name="WebDriverConfig.custom_capabilites"></stringProp>
+        </com.googlecode.jmeter.plugins.webdriver.config.ChromeDriverConfig>
+        <hashTree/>
+        <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree">
+          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <objProp>
+            <name>saveConfig</name>
+            <value class="SampleSaveConfiguration">
+              <time>true</time>
+              <latency>true</latency>
+              <timestamp>true</timestamp>
+              <success>true</success>
+              <label>true</label>
+              <code>true</code>
+              <message>true</message>
+              <threadName>true</threadName>
+              <dataType>true</dataType>
+              <encoding>false</encoding>
+              <assertions>true</assertions>
+              <subresults>true</subresults>
+              <responseData>false</responseData>
+              <samplerData>false</samplerData>
+              <xml>false</xml>
+              <fieldNames>true</fieldNames>
+              <responseHeaders>false</responseHeaders>
+              <requestHeaders>false</requestHeaders>
+              <responseDataOnError>false</responseDataOnError>
+              <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+              <assertionsResultsToSave>0</assertionsResultsToSave>
+              <bytes>true</bytes>
+              <sentBytes>true</sentBytes>
+              <url>true</url>
+              <threadCounts>true</threadCounts>
+              <idleTime>true</idleTime>
+              <connectTime>true</connectTime>
+            </value>
+          </objProp>
+          <stringProp name="filename"></stringProp>
+        </ResultCollector>
+        <hashTree/>
+        <CSVDataSet guiclass="TestBeanGUI" testclass="CSVDataSet" testname="CSV Data Set Config">
+          <stringProp name="filename">/Users/savasoguz/Desktop/keywords.csv</stringProp>
+          <stringProp name="fileEncoding"></stringProp>
+          <stringProp name="variableNames">keyword</stringProp>
+          <boolProp name="ignoreFirstLine">false</boolProp>
+          <stringProp name="delimiter">,</stringProp>
+          <boolProp name="quotedData">false</boolProp>
+          <boolProp name="recycle">true</boolProp>
+          <stringProp name="stopThread">${}</stringProp>
+          <stringProp name="shareMode">shareMode.all</stringProp>
+        </CSVDataSet>
+        <hashTree/>
+        <com.googlecode.jmeter.plugins.webdriver.sampler.WebDriverSampler guiclass="com.googlecode.jmeter.plugins.webdriver.sampler.gui.WebDriverSamplerGui" testclass="com.googlecode.jmeter.plugins.webdriver.sampler.WebDriverSampler" testname="UI Search">
+          <stringProp name="WebDriverSampler.script">import org.openqa.selenium.By
+import org.openqa.selenium.Keys
+import org.openqa.selenium.WebElement
+import org.openqa.selenium.support.ui.WebDriverWait
+import java.time.Duration
+import org.openqa.selenium.support.ui.ExpectedConditions as EC
+
+def kw = (WDS.vars?.get(&apos;keyword&apos;) ?: &apos;telefon&apos;).trim()
+
+try {
+    WDS.browser.get(&apos;https://www.n11.com&apos;)
+
+    try {
+        def waitShort = new WebDriverWait(WDS.browser, Duration.ofSeconds(5))
+        List&lt;By&gt; cookieButtons = [
+            By.cssSelector(&apos;button#onetrust-accept-btn-handler&apos;),
+            By.cssSelector(&apos;button[aria-label*=&quot;Kabul&quot;]&apos;),
+            By.xpath(&quot;//button[contains(.,&apos;Kabul&apos;) or contains(.,&apos;Accept&apos;) or contains(.,&apos;Tamam&apos;) or contains(.,&apos;Anladım&apos;)]&quot;)
+        ]
+        for (By b : cookieButtons) {
+            try {
+                WebElement btn = waitShort.until(EC.elementToBeClickable(b))
+                btn.click()
+                break
+            } catch (ignored) {}
+        }
+    } catch (ignored) {}
+
+    def wait = new WebDriverWait(WDS.browser, Duration.ofSeconds(15))
+    WebElement input = null
+    List&lt;By&gt; selectors = [
+        By.id(&apos;searchData&apos;),
+        By.name(&apos;searchData&apos;),
+        By.cssSelector(&apos;input[data-testid=&quot;searchText&quot;]&apos;),
+        By.cssSelector(&apos;input[type=&quot;search&quot;]&apos;),
+        By.cssSelector(&apos;input[placeholder*=&quot;Ara&quot;]&apos;)
+    ]
+    for (By s : selectors) {
+        try {
+            input = wait.until(EC.presenceOfElementLocated(s))
+            if (input != null) break
+        } catch (ignored) {}
+    }
+    if (input == null) {
+        throw new RuntimeException(&apos;Arama kutusu bulunamadı&apos;)
+    }
+
+    input.clear()
+    input.sendKeys(kw)
+    input.sendKeys(Keys.ENTER)
+
+    wait.until { drv -&gt;
+        def t = (drv.getTitle() ?: &apos;&apos;).toLowerCase()
+        def u = (drv.getCurrentUrl() ?: &apos;&apos;).toLowerCase()
+        t.contains(kw.toLowerCase()) || u.contains(&apos;arama&apos;) || u.contains(&apos;search&apos;) ||
+        drv.findElements(By.cssSelector(&apos;[data-testid*=&quot;product&quot;]&apos;)).size() &gt; 0
+    }
+
+    WDS.sampleResult.setSuccessful(true)
+    WDS.sampleResult.setResponseCode(&apos;200&apos;)
+    WDS.sampleResult.setResponseMessage(&apos;OK&apos;)
+    WDS.sampleResult.setResponseData(
+        &quot;URL: ${WDS.browser.getCurrentUrl()}\nTitle: ${WDS.browser.getTitle()}&quot;,
+        &apos;UTF-8&apos;
+    )
+
+} catch (Throwable ex) {
+    WDS.log.error(&apos;UI Search hata&apos;, ex)
+    WDS.sampleResult.setSuccessful(false)
+    WDS.sampleResult.setResponseCode(&apos;500&apos;)
+    WDS.sampleResult.setResponseMessage(ex.getMessage())
+}
+</stringProp>
+          <stringProp name="WebDriverSampler.parameters"></stringProp>
+          <stringProp name="WebDriverSampler.language">groovy</stringProp>
+        </com.googlecode.jmeter.plugins.webdriver.sampler.WebDriverSampler>
+        <hashTree/>
+      </hashTree>
+      <Arguments guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+        <collectionProp name="Arguments.arguments">
+          <elementProp name="webdriver.chrome.driver" elementType="Argument">
+            <stringProp name="Argument.name">webdriver.chrome.driver</stringProp>
+            <stringProp name="Argument.value">/opt/homebrew/bin/chromedriver</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+        </collectionProp>
+      </Arguments>
+      <hashTree/>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>
